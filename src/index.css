@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 6%;
+    --foreground: 210 40% 95%;
+    --card: 220 25% 9%;
+    --card-foreground: 210 40% 95%;
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 40% 95%;
+    --primary: 186 100% 50%;
+    --primary-foreground: 220 30% 6%;
+    --secondary: 220 20% 14%;
+    --secondary-foreground: 210 40% 85%;
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 20% 50%;
+    --accent: 186 100% 50%;
+    --accent-foreground: 220 30% 6%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 20% 16%;
+    --input: 220 20% 14%;
+    --ring: 186 100% 50%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(220, 25%, 9%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(220, 20%, 22%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(186, 100%, 30%);
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.15), 0 0 40px rgba(0, 212, 255, 0.05);
+}
+
+.glow-cyan-strong {
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.25), 0 0 60px rgba(0, 212, 255, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Input focus glow */
+.input-glow:focus {
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.5), 0 0 15px rgba(0, 212, 255, 0.1);
+}
+
+/* Run line colors */
+.run-line-0 { stroke: #00d4ff; }
+.run-line-1 { stroke: #ff6b6b; }
+.run-line-2 { stroke: #51cf66; }
+.run-line-3 { stroke: #ffd43b; }
+.run-line-4 { stroke: #cc5de8; }
+
+/* Animated gradient border */
+@keyframes borderGlow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animated-border {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* Pulse animation for running state */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1s ease-in-out infinite;
+}
+
+/* Chart entry animation */
+@keyframes chartFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chart-animate {
+  animation: chartFadeIn 0.5s ease-out forwards;
+}
